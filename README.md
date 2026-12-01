@@ -8,9 +8,9 @@ Pitch a game in one line, no more than 140 characters, that sells a publisher on
 
 ## The entry
 
-> Secondhand Sun: run a shop selling bottled daylight; customers pay in memories, and every sale erases a piece of your past.
+> Secondhand Sun: sell bottled daylight; customers pay in memories, and every sale erases a piece of your past.
 
-123 characters, plain ASCII, one line.
+109 characters, plain ASCII, one line.
 
 ## Run it
 

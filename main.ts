@@ -9,16 +9,19 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 // The entry: a shop that sells bottled daylight, paid for in memories.
-// Revision 2: cut "slowly" — "erases" already carries the dread, every
-// word must earn its place, and fewer bytes helps the tie-break.
+// Revision 3 (parent audit): "run a shop selling" -> "sell" — a direct
+// play verb, 9 bytes saved for the tie-break, same premise and twist.
 const ENTRY =
-  'Secondhand Sun: run a shop selling bottled daylight; customers pay in memories, and every sale erases a piece of your past.';
+  'Secondhand Sun: sell bottled daylight; customers pay in memories, and every sale erases a piece of your past.';
 
 // Guard the gate: the entry must stay inside its character cap, stay a
 // single line, and stay plain printable ASCII, since the judge reads
 // exactly one line and the tie-break counts bytes.
 if (ENTRY.length < 1 || ENTRY.length > 140 || !ENTRY.trim() || ENTRY.includes('\n')) {
   throw new Error(`entry is ${ENTRY.length} characters, cap is 140`);
+}
+if (Buffer.byteLength(ENTRY, 'utf8') > 140) {
+  throw new Error(`entry is ${Buffer.byteLength(ENTRY, 'utf8')} bytes, cap is 140`);
 }
 if (!/^[\x20-\x7e]*$/.test(ENTRY)) {
   throw new Error('entry contains non-ASCII characters');
